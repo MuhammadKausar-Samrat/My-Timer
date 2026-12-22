@@ -7,7 +7,7 @@ const resett = document.getElementById("reset");
 let interval;
 let timeLeft = 1500;
 
-function updateTime (){
+function updateTimer (){
 
     let minutes = Math.floor(timeLeft/60);
     let seconds = timeLeft % 60;
@@ -17,3 +17,35 @@ function updateTime (){
 
     timerr.innerHTML = formattedTime;
 }
+
+function startTimer() {
+  if (interval) return; // Prevent multiple intervals
+
+  interval = setInterval(() => {
+    timeLeft--;
+    updateTimer();
+
+    if (timeLeft === 0) {
+      clearInterval(interval);
+      interval = null;
+
+      alert("Time's up!");
+
+      timeLeft = 1500;
+      updateTimer();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(interval);
+}
+function resetTimer() {
+  clearInterval(interval);
+  timeLeft = 1500;
+  updateTimer();
+}
+
+startt.addEventListener("click", startTimer);
+stopp.addEventListener("click", stopTimer);
+resett.addEventListener("click", resetTimer);
